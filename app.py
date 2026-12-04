@@ -285,6 +285,8 @@ if uploaded_file:
 
     if "sentence_audio_file" not in st.session_state:
         st.session_state.sentence_audio_file = None
+    if "study_audio_file" not in st.session_state:
+        st.session_state.study_audio_file = None
 
     if st.button(
         "🎵 Tạo MP3 học tập"
@@ -392,6 +394,7 @@ if uploaded_file:
                     st.session_state.preview_text = ""
 
                     st.rerun()
+
     st.divider()
 
     col1, col2, col3, col4 = st.columns([3,1.5,1.5,1.5])
@@ -448,6 +451,7 @@ if uploaded_file:
 
                 st.session_state.current_index -= 1
                 st.session_state.sentence_audio_file = None
+                st.session_state.translation = ""
 
                 st.rerun()
     with col3:
@@ -458,6 +462,7 @@ if uploaded_file:
 
             st.session_state.current_index = 0
             st.session_state.sentence_audio_file = None
+            st.session_state.translation = ""
 
             st.rerun()            
 
@@ -472,6 +477,7 @@ if uploaded_file:
 
                 st.session_state.current_index += 1
                 st.session_state.sentence_audio_file = None
+                st.session_state.translation = ""
 
                 st.rerun()
 

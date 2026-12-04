@@ -24,7 +24,19 @@ async def create_audio(
         voice=VOICE,
         rate=rate
     )
+    print("BEFORE SAVE")
+    try:
 
-    await communicate.save(path)
+        await communicate.save(path)
+
+    except Exception as e:
+
+        print("EDGE TTS ERROR =", e)
+
+        raise
+
+    print("AFTER SAVE")
+   
+    print("MP3 FILE =", path)
 
     return path

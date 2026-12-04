@@ -1,6 +1,4 @@
-from deep_translator import (
-    GoogleTranslator
-)
+import requests
 
 from services.translation_cache_service import (
     load_cache,
@@ -18,10 +16,31 @@ def translate_to_vi(text):
 
     try:
 
-        result = GoogleTranslator(
-            source="zh-CN",
-            target="vi"
-        ).translate(text)
+        url = (
+            "https://api.mymemory.translated.net/get"
+        )
+
+        params = {
+
+            "q": text,
+
+            "langpair": "zh-CN|vi"
+
+        }
+
+        response = requests.get(
+            url,
+            params=params,
+            timeout=20
+        )
+
+        data = response.json()
+
+        result = data[
+            "responseData"
+        ][
+            "translatedText"
+        ]
 
         cache[text] = result
 
@@ -29,6 +48,8 @@ def translate_to_vi(text):
 
         return result
 
-    except Exception:
+    except Exception as e:
 
-        return "⚠ Không thể kết nối dịch vụ dịch"
+        return (
+            f"⚠ Lỗi dịch: {e}"
+        )

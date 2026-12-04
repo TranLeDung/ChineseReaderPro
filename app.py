@@ -299,27 +299,13 @@ if uploaded_file:
             )
 
         else:
-            st.write(
-                f"start_sentence = {start_sentence}"
-            )
-
-            st.write(
-                f"end_sentence = {end_sentence}"
-            )                
-
-
+ 
 
             selected_sentences = sentences[
                 start_sentence - 1:end_sentence
             ]
 
-            st.write(
-                f"Tổng số câu trong sentences: {len(sentences)}"
-            )
-
-            st.write(
-                f"Số câu được chọn: {len(selected_sentences)}"
-            )
+ 
 
             st.session_state.preview_text = "\n".join(
                 selected_sentences
